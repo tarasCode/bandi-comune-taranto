@@ -554,7 +554,7 @@ footer { color:var(--muted); font-size:.85rem; padding-top:24px; padding-bottom:
 </section>
 </main>
 <footer>
-  <p>Il nome, facoltativo, serve solo a chi cura l'elenco per sapere chi ha fatto una scelta: non viene pubblicato.</p>
+  <p>Il nome, facoltativo, serve solo a chi cura l'elenco per sapere chi ha fatto una scelta o aperto un bando: non viene pubblicato. Si contano le aperture dei bandi alla fonte (quale bando, quando, il nome se indicato), nessun altro dato.</p>
   <p>Selezione e sintesi sono automatiche: requisiti, importi e scadenze vanno sempre verificati sul bando originale, raggiungibile dal link di ogni scheda. Questa pagina non è un documento ufficiale del Comune di Taranto.</p>
 </footer>
 <script>
@@ -606,6 +606,16 @@ footer { color:var(--muted); font-size:.85rem; padding-top:24px; padding-bottom:
     document.getElementById('who').hidden = false;
     paint(s);
   }).catch(function () { /* sportello unreachable: the page stays read-only */ });
+  // a click that opens the call at its source is counted for the report (call, time, optional name: nothing else)
+  cards.forEach(function (c) {
+    c.querySelectorAll('h3 a, .src a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        var data = JSON.stringify({ id: c.dataset.id, tipo: 'fonte', nome: nome.value.trim() });
+        try { if (navigator.sendBeacon && navigator.sendBeacon(API + '/api/clic', data)) return; } catch (e) {}
+        try { fetch(API + '/api/clic', { method: 'POST', body: data, keepalive: true, mode: 'cors' }); } catch (e) {}
+      });
+    });
+  });
   cards.forEach(function (c) {
     c.querySelectorAll('.ch').forEach(function (b) {
       b.addEventListener('click', function () {

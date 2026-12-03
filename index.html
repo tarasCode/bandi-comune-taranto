@@ -35,6 +35,16 @@ dd { margin:0; }
 .src { margin:8px 0 0; font-size:.92rem; }
 .src a { color:var(--accent); }
 .empty { color:var(--muted); }
+.choice { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--line); }
+.choice-label { font-size:.9rem; color:var(--muted); }
+.ch { font:inherit; font-size:.9rem; padding:5px 12px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; }
+.ch:disabled { cursor:default; opacity:.6; }
+.ch-yes[aria-pressed="true"] { background:#1f7a3d; border-color:#1f7a3d; color:#fff; opacity:1; }
+.ch-no[aria-pressed="true"] { background:#6b7280; border-color:#6b7280; color:#fff; opacity:1; }
+.choice-msg { font-size:.85rem; color:var(--muted); }
+.st-non-interesse { opacity:.65; }
+.who-box { margin:14px 0 0; padding:10px 12px; background:#fff; border:1px solid var(--line); border-radius:10px; font-size:.92rem; }
+.who-box input { font:inherit; padding:5px 8px; border:1px solid var(--line); border-radius:6px; margin-left:6px; max-width:220px; }
 footer { color:var(--muted); font-size:.85rem; padding-top:24px; padding-bottom:40px; border-top:1px solid var(--line); margin-top:30px; }
 </style>
 </head>
@@ -43,6 +53,10 @@ footer { color:var(--muted); font-size:.85rem; padding-top:24px; padding-bottom:
   <h1>Bandi e premi per il Comune di Taranto</h1>
   <p class="lead">Finanziamenti e riconoscimenti a cui il Comune può candidarsi, raccolti ogni giorno dai portali ufficiali dell'Unione europea, dello Stato e della Regione Puglia, con priorità all'innovazione (digitale, smart city, intelligenza artificiale, energia, mobilità, transizione).</p>
   <p class="updated">Aggiornato il 03/12/2026 alle 19:35 · si aggiorna due volte al giorno</p>
+  <div class="who-box" id="who" hidden>
+    Su ogni scheda potete indicare se è <b>di interesse</b> per il Comune. Se una non lo è, da quel momento non vengono più proposte quelle simili (stesso programma e stesso tema). Un secondo clic sulla stessa scelta la toglie.
+    <div style="margin-top:6px"><label for="nome">Il vostro nome (facoltativo):</label><input id="nome" maxlength="60" autocomplete="name"></div>
+  </div>
   <nav><a href="#bandi">Bandi (39)</a><a href="#premi">Premi e riconoscimenti (1)</a></nav>
   <div class="filters">
     <input id="q" type="search" placeholder="Cerca per parola (es. energia, mobilità, scuole)" aria-label="Cerca">
@@ -53,333 +67,494 @@ footer { color:var(--muted); font-size:.85rem; padding-top:24px; padding-bottom:
 <section id="bandi">
   <h2>Bandi <span class="count">39</span></h2>
   <p class="intro">Finanziamenti per realizzare un progetto, ordinati per scadenza.</p>
-  <article class="card" data-level="europeo" data-text="european city facility european city facility (commissione europea) supporta gli enti locali nel preparare investimenti per l&#x27;energia sostenibile, coerente con la transizione giusta del territorio di taranto. enti locali">
+  <article class="card st-none" data-id="d55488e187acf585" data-state="" data-level="europeo" data-text="european city facility european city facility (commissione europea) supporta gli enti locali nel preparare investimenti per l&#x27;energia sostenibile, coerente con la transizione giusta del territorio di taranto. enti locali">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/competitive-calls-cs/48256791" target="_blank" rel="noopener">European City Facility</a></h3>
   <p class="meta"><span class="tag">Europa</span> European City Facility (Commissione europea)</p>
   <dl><div><dt>Scadenza</dt><dd>21/12/2026 <span class="soon">tra 18 giorni</span></dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Supporta gli enti locali nel preparare investimenti per l&#x27;energia sostenibile, coerente con la transizione giusta del territorio di Taranto.</p>
   <p class="who"><b>Chi può candidarsi:</b> Enti locali</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/competitive-calls-cs/48256791" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
-<article class="card" data-level="europeo" data-text="demonstrating place-based experimentation and innovation spaces as enabling environments for scaling eu missions commissione europea - horizon europe (missions) comune capoluogo in area di crisi con just transition fund: può guidare o partecipare a un consorzio su governance e sperimentazione territoriale per la transizione. consorzi guidati da autorità locali di territori (paesi, regioni, partenariati interregionali) ue e associati">
+<article class="card st-none" data-id="39a290bf3b208268" data-state="" data-level="europeo" data-text="demonstrating place-based experimentation and innovation spaces as enabling environments for scaling eu missions commissione europea - horizon europe (missions) comune capoluogo in area di crisi con just transition fund: può guidare o partecipare a un consorzio su governance e sperimentazione territoriale per la transizione. consorzi guidati da autorità locali di territori (paesi, regioni, partenariati interregionali) ue e associati">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-MISS-2026-07-CROSS-04" target="_blank" rel="noopener">Demonstrating place-based experimentation and innovation spaces as enabling environments for scaling EU Missions</a></h3>
   <p class="meta"><span class="tag">Europa</span> Commissione europea - Horizon Europe (Missions)</p>
   <dl><div><dt>Scadenza</dt><dd>13/01/2027 </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Comune capoluogo in area di crisi con Just Transition Fund: può guidare o partecipare a un consorzio su governance e sperimentazione territoriale per la transizione.</p>
   <p class="who"><b>Chi può candidarsi:</b> Consorzi guidati da autorità locali di territori (paesi, regioni, partenariati interregionali) UE e associati</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-MISS-2026-07-CROSS-04" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
-<article class="card" data-level="europeo" data-text="autonomous drive ambition cities (ia) - apply ai commissione europea (horizon europe, bridging actions 2027) mobilità autonoma e ai in rete di città europee; sarebbe un&#x27;opportunità di partenariato per un pilot urbano, ma serve un consorzio forte. città o agglomerati urbani in consorzio (5-7 pilot in 5+ stati)">
+<article class="card st-none" data-id="b888fc11f5cc5d46" data-state="" data-level="europeo" data-text="autonomous drive ambition cities (ia) - apply ai commissione europea (horizon europe, bridging actions 2027) mobilità autonoma e ai in rete di città europee; sarebbe un&#x27;opportunità di partenariato per un pilot urbano, ma serve un consorzio forte. città o agglomerati urbani in consorzio (5-7 pilot in 5+ stati)">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-BRIDGING-2027-01-10" target="_blank" rel="noopener">Autonomous Drive Ambition Cities (IA) - Apply AI</a></h3>
   <p class="meta"><span class="tag">Europa</span> Commissione europea (Horizon Europe, Bridging actions 2027)</p>
   <dl><div><dt>Scadenza</dt><dd>16/02/2027 </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Mobilità autonoma e AI in rete di città europee; sarebbe un&#x27;opportunità di partenariato per un pilot urbano, ma serve un consorzio forte.</p>
   <p class="who"><b>Chi può candidarsi:</b> Città o agglomerati urbani in consorzio (5-7 pilot in 5+ Stati)</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-BRIDGING-2027-01-10" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
-<article class="card" data-level="europeo" data-text="tools and technologies to support health adaptation to climate change commissione europea - horizon europe, cluster 1 salute il comune potrebbe far parte di un consorzio di acquirenti pubblici; area ex ilva con rischi ambientali e sanitari. consorzi di acquirenti pubblici (autorità pubbliche, enti locali, organizzazioni sanitarie)">
+<article class="card st-none" data-id="7362b9fb78e74149" data-state="" data-level="europeo" data-text="tools and technologies to support health adaptation to climate change commissione europea - horizon europe, cluster 1 salute il comune potrebbe far parte di un consorzio di acquirenti pubblici; area ex ilva con rischi ambientali e sanitari. consorzi di acquirenti pubblici (autorità pubbliche, enti locali, organizzazioni sanitarie)">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-HLTH-2027-01-ENVHLTH-MISSCLIMA-03" target="_blank" rel="noopener">Tools and technologies to support health adaptation to climate change</a></h3>
   <p class="meta"><span class="tag">Europa</span> Commissione Europea - Horizon Europe, Cluster 1 Salute</p>
   <dl><div><dt>Scadenza</dt><dd>17/02/2027 </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Il Comune potrebbe far parte di un consorzio di acquirenti pubblici; area ex Ilva con rischi ambientali e sanitari.</p>
   <p class="who"><b>Chi può candidarsi:</b> Consorzi di acquirenti pubblici (autorità pubbliche, enti locali, organizzazioni sanitarie)</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-HLTH-2027-01-ENVHLTH-MISSCLIMA-03" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
-<article class="card" data-level="europeo" data-text="advancing understanding, modelling and prediction of extreme events in a changing climate commissione europea – horizon europe (cluster 5 climate) un comune può partecipare come partner d&#x27;uso/caso studio in un consorzio, ma il taglio è prevalentemente di ricerca scientifica. consorzi di soggetti giuridici (università, enti di ricerca, imprese, enti pubblici)">
+<article class="card st-none" data-id="8e2b7783c94c5c18" data-state="" data-level="europeo" data-text="advancing understanding, modelling and prediction of extreme events in a changing climate commissione europea – horizon europe (cluster 5 climate) un comune può partecipare come partner d&#x27;uso/caso studio in un consorzio, ma il taglio è prevalentemente di ricerca scientifica. consorzi di soggetti giuridici (università, enti di ricerca, imprese, enti pubblici)">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL5-2027-01-D1-07" target="_blank" rel="noopener">Advancing understanding, modelling and prediction of extreme events in a changing climate</a></h3>
   <p class="meta"><span class="tag">Europa</span> Commissione Europea – Horizon Europe (Cluster 5 Climate)</p>
   <dl><div><dt>Scadenza</dt><dd>04/03/2027 </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Un comune può partecipare come partner d&#x27;uso/caso studio in un consorzio, ma il taglio è prevalentemente di ricerca scientifica.</p>
   <p class="who"><b>Chi può candidarsi:</b> Consorzi di soggetti giuridici (università, enti di ricerca, imprese, enti pubblici)</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL5-2027-01-D1-07" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
-<article class="card" data-level="europeo" data-text="pillar iii: science comes to town 2029 commissione europea - horizon europe (widera, csa) il comune può candidarsi in una rete di città europee; coinvolgimento dei cittadini e della scienza, tema affine alla transizione giusta. piccolo gruppo di città che ospitano un programma annuale congiunto">
+<article class="card st-none" data-id="5b694dc95806287f" data-state="" data-level="europeo" data-text="pillar iii: science comes to town 2029 commissione europea - horizon europe (widera, csa) il comune può candidarsi in una rete di città europee; coinvolgimento dei cittadini e della scienza, tema affine alla transizione giusta. piccolo gruppo di città che ospitano un programma annuale congiunto">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-WIDERA-2027-05-ERA-03" target="_blank" rel="noopener">Pillar III: Science comes to town 2029</a></h3>
   <p class="meta"><span class="tag">Europa</span> Commissione Europea - Horizon Europe (WIDERA, CSA)</p>
   <dl><div><dt>Scadenza</dt><dd>11/03/2027 </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Il comune può candidarsi in una rete di città europee; coinvolgimento dei cittadini e della scienza, tema affine alla transizione giusta.</p>
   <p class="who"><b>Chi può candidarsi:</b> Piccolo gruppo di città che ospitano un programma annuale congiunto</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-WIDERA-2027-05-ERA-03" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
-<article class="card" data-level="europeo" data-text="new approaches for decentralized, federated and sustainable ai data processing (ria) commissione europea – horizon europe (cluster 4 digital) tema ai in linea con l&#x27;azione 1.8.3, ma il taglio è di ricerca tecnologica profonda; il comune avrebbe al più un ruolo marginale. consorzi di soggetti giuridici (ricerca, industria, enti pubblici)">
+<article class="card st-none" data-id="8f1061ba27f4c3b6" data-state="" data-level="europeo" data-text="new approaches for decentralized, federated and sustainable ai data processing (ria) commissione europea – horizon europe (cluster 4 digital) tema ai in linea con l&#x27;azione 1.8.3, ma il taglio è di ricerca tecnologica profonda; il comune avrebbe al più un ruolo marginale. consorzi di soggetti giuridici (ricerca, industria, enti pubblici)">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL4-2027-04-DATA-03" target="_blank" rel="noopener">New approaches for decentralized, federated and sustainable AI data processing (RIA)</a></h3>
   <p class="meta"><span class="tag">Europa</span> Commissione Europea – Horizon Europe (Cluster 4 Digital)</p>
   <dl><div><dt>Scadenza</dt><dd>18/03/2027 </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Tema AI in linea con l&#x27;Azione 1.8.3, ma il taglio è di ricerca tecnologica profonda; il comune avrebbe al più un ruolo marginale.</p>
   <p class="who"><b>Chi può candidarsi:</b> Consorzi di soggetti giuridici (ricerca, industria, enti pubblici)</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL4-2027-04-DATA-03" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
-<article class="card" data-level="europeo" data-text="deploying circular systemic solutions through living labs in cities and regions (circular cities and regions initiative topic) commissione europea (horizon europe, cluster 6, circular cities and regions initiative) taranto può guidare o partecipare a living labs di economia circolare legati alla transizione giusta e alla riconversione industriale. autorità pubbliche locali e regionali (o loro raggruppamenti) di stati ue e paesi associati">
+<article class="card st-none" data-id="87620ee93a0c5001" data-state="" data-level="europeo" data-text="deploying circular systemic solutions through living labs in cities and regions (circular cities and regions initiative topic) commissione europea (horizon europe, cluster 6, circular cities and regions initiative) taranto può guidare o partecipare a living labs di economia circolare legati alla transizione giusta e alla riconversione industriale. autorità pubbliche locali e regionali (o loro raggruppamenti) di stati ue e paesi associati">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL6-2027-01-CIRCBIO-01-two-stage" target="_blank" rel="noopener">Deploying circular systemic solutions through living labs in cities and regions (Circular Cities and Regions Initiative topic)</a></h3>
   <p class="meta"><span class="tag">Europa</span> Commissione Europea (Horizon Europe, Cluster 6, Circular Cities and Regions Initiative)</p>
   <dl><div><dt>Scadenza</dt><dd>08/04/2027 </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Taranto può guidare o partecipare a living labs di economia circolare legati alla transizione giusta e alla riconversione industriale.</p>
   <p class="who"><b>Chi può candidarsi:</b> Autorità pubbliche locali e regionali (o loro raggruppamenti) di Stati UE e Paesi associati</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL6-2027-01-CIRCBIO-01-two-stage" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
-<article class="card" data-level="europeo" data-text="open topic: using the circular cities and regions initiative to strengthen urban manufacturing in support of the clean industrial deal commissione europea - horizon europe (cluster 6, circular cities and regions initiative) area di crisi industriale e territorio jtf: la manifattura urbana circolare può sostenere la riconversione, con il comune come partner pubblico. consorzi di soggetti giuridici (innovation action horizon europe), con città e regioni della rete ccri">
+<article class="card st-none" data-id="5bc80a13d9f273c0" data-state="" data-level="europeo" data-text="open topic: using the circular cities and regions initiative to strengthen urban manufacturing in support of the clean industrial deal commissione europea - horizon europe (cluster 6, circular cities and regions initiative) area di crisi industriale e territorio jtf: la manifattura urbana circolare può sostenere la riconversione, con il comune come partner pubblico. consorzi di soggetti giuridici (innovation action horizon europe), con città e regioni della rete ccri">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL6-2027-01-CIRCBIO-02-two-stage" target="_blank" rel="noopener">Open topic: Using the Circular Cities and Regions Initiative to strengthen urban manufacturing in support of the Clean Industrial Deal</a></h3>
   <p class="meta"><span class="tag">Europa</span> Commissione Europea - Horizon Europe (Cluster 6, Circular Cities and Regions Initiative)</p>
   <dl><div><dt>Scadenza</dt><dd>08/04/2027 </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Area di crisi industriale e territorio JTF: la manifattura urbana circolare può sostenere la riconversione, con il Comune come partner pubblico.</p>
   <p class="who"><b>Chi può candidarsi:</b> Consorzi di soggetti giuridici (Innovation Action Horizon Europe), con città e regioni della rete CCRI</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL6-2027-01-CIRCBIO-02-two-stage" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
-<article class="card" data-level="europeo" data-text="open topic: innovative solutions for the european water resilience strategy commissione europea (horizon europe, cluster 6) le autorità locali sono citate tra gli attori coinvolgibili, e il territorio di taranto ha mar piccolo e mar grande e una crisi industriale. consorzi multi-attore, tra cui autorità locali, enti di governance dell&#x27;acqua, industria e agricoltori">
+<article class="card st-none" data-id="a94474df0c6e8655" data-state="" data-level="europeo" data-text="open topic: innovative solutions for the european water resilience strategy commissione europea (horizon europe, cluster 6) le autorità locali sono citate tra gli attori coinvolgibili, e il territorio di taranto ha mar piccolo e mar grande e una crisi industriale. consorzi multi-attore, tra cui autorità locali, enti di governance dell&#x27;acqua, industria e agricoltori">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL6-2027-02-CLIMATE-01-two-stage" target="_blank" rel="noopener">Open topic: Innovative solutions for the European Water Resilience Strategy</a></h3>
   <p class="meta"><span class="tag">Europa</span> Commissione europea (Horizon Europe, Cluster 6)</p>
   <dl><div><dt>Scadenza</dt><dd>08/04/2027 </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Le autorità locali sono citate tra gli attori coinvolgibili, e il territorio di Taranto ha Mar Piccolo e Mar Grande e una crisi industriale.</p>
   <p class="who"><b>Chi può candidarsi:</b> Consorzi multi-attore, tra cui autorità locali, enti di governance dell&#x27;acqua, industria e agricoltori</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL6-2027-02-CLIMATE-01-two-stage" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
-<article class="card" data-level="europeo" data-text="demonstration of zero emission coaches and buses in long distance operations (2zero partnership) commissione europea – horizon europe (cluster 5, partenariato 2zero) mobilità sostenibile, ma il focus è sul lungo raggio extraurbano con operatori e costruttori; il comune potrebbe essere al massimo partner di hub intermodali. consorzi con operatori di trasporto, costruttori di autobus e altri soggetti, anche enti pubblici">
+<article class="card st-none" data-id="7d26883a32ef8fb3" data-state="" data-level="europeo" data-text="demonstration of zero emission coaches and buses in long distance operations (2zero partnership) commissione europea – horizon europe (cluster 5, partenariato 2zero) mobilità sostenibile, ma il focus è sul lungo raggio extraurbano con operatori e costruttori; il comune potrebbe essere al massimo partner di hub intermodali. consorzi con operatori di trasporto, costruttori di autobus e altri soggetti, anche enti pubblici">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL5-2027-03-D5-04" target="_blank" rel="noopener">Demonstration of zero emission coaches and buses in long distance operations (2ZERO Partnership)</a></h3>
   <p class="meta"><span class="tag">Europa</span> Commissione Europea – Horizon Europe (Cluster 5, partenariato 2ZERO)</p>
   <dl><div><dt>Scadenza</dt><dd>14/04/2027 </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Mobilità sostenibile, ma il focus è sul lungo raggio extraurbano con operatori e costruttori; il comune potrebbe essere al massimo partner di hub intermodali.</p>
   <p class="who"><b>Chi può candidarsi:</b> Consorzi con operatori di trasporto, costruttori di autobus e altri soggetti, anche enti pubblici</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL5-2027-03-D5-04" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
-<article class="card" data-level="europeo" data-text="assessing the effect of airport operations on air quality and noise in nearby communities commissione europea – horizon europe (cluster 5 mobility) qualità dell&#x27;aria e salute sono temi sensibili per taranto (area di crisi ex ilva), ma il bando riguarda l&#x27;impatto degli aeroporti, non l&#x27;industria. consorzi di soggetti giuridici (ricerca, aeroporti, autorità pubbliche)">
+<article class="card st-none" data-id="5a0da2fe008b5848" data-state="" data-level="europeo" data-text="assessing the effect of airport operations on air quality and noise in nearby communities commissione europea – horizon europe (cluster 5 mobility) qualità dell&#x27;aria e salute sono temi sensibili per taranto (area di crisi ex ilva), ma il bando riguarda l&#x27;impatto degli aeroporti, non l&#x27;industria. consorzi di soggetti giuridici (ricerca, aeroporti, autorità pubbliche)">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL5-2027-03-D5-20" target="_blank" rel="noopener">Assessing the effect of airport operations on air quality and noise in nearby communities</a></h3>
   <p class="meta"><span class="tag">Europa</span> Commissione Europea – Horizon Europe (Cluster 5 Mobility)</p>
   <dl><div><dt>Scadenza</dt><dd>14/04/2027 </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Qualità dell&#x27;aria e salute sono temi sensibili per Taranto (area di crisi ex Ilva), ma il bando riguarda l&#x27;impatto degli aeroporti, non l&#x27;industria.</p>
   <p class="who"><b>Chi può candidarsi:</b> Consorzi di soggetti giuridici (ricerca, aeroporti, autorità pubbliche)</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL5-2027-03-D5-20" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
-<article class="card" data-level="europeo" data-text="reinforcing synergies between experimentation spaces and innovation procurement commissione europea - horizon europe (interconnected innovation ecosystems) il comune può fare da acquirente pubblico per innovare i servizi, in linea con il lavoro su ia e orchestrazione dei processi con altri comuni pugliesi (azione 1.8.3). consorzi di acquirenti pubblici con esigenze di appalto simili">
+<article class="card st-none" data-id="9e0f10085b7de2cc" data-state="" data-level="europeo" data-text="reinforcing synergies between experimentation spaces and innovation procurement commissione europea - horizon europe (interconnected innovation ecosystems) il comune può fare da acquirente pubblico per innovare i servizi, in linea con il lavoro su ia e orchestrazione dei processi con altri comuni pugliesi (azione 1.8.3). consorzi di acquirenti pubblici con esigenze di appalto simili">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-EIE-2027-01-CONNECT-02" target="_blank" rel="noopener">Reinforcing synergies between experimentation spaces and innovation procurement</a></h3>
   <p class="meta"><span class="tag">Europa</span> Commissione europea - Horizon Europe (Interconnected Innovation Ecosystems)</p>
   <dl><div><dt>Scadenza</dt><dd>15/09/2027 </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Il Comune può fare da acquirente pubblico per innovare i servizi, in linea con il lavoro su IA e orchestrazione dei processi con altri comuni pugliesi (Azione 1.8.3).</p>
   <p class="who"><b>Chi può candidarsi:</b> Consorzi di acquirenti pubblici con esigenze di appalto simili</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-EIE-2027-01-CONNECT-02" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
-<article class="card" data-level="europeo" data-text="reducing soil sealing through sustainable urban and territorial design in the new european bauhaus commissione europea (horizon europe, neb facility e soil deal mission) rigenerazione urbana, de-impermeabilizzazione e resilienza climatica in un&#x27;area industriale e costiera come taranto; il comune può partecipare come partner. consorzi multi-attore (enti pubblici, ricerca, imprese)">
+<article class="card st-none" data-id="7a6a83ba17bc6c08" data-state="" data-level="europeo" data-text="reducing soil sealing through sustainable urban and territorial design in the new european bauhaus commissione europea (horizon europe, neb facility e soil deal mission) rigenerazione urbana, de-impermeabilizzazione e resilienza climatica in un&#x27;area industriale e costiera come taranto; il comune può partecipare come partner. consorzi multi-attore (enti pubblici, ricerca, imprese)">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-NEB-2027-02-NEB-SOIL-01" target="_blank" rel="noopener">Reducing soil sealing through sustainable urban and territorial design in the New European Bauhaus</a></h3>
   <p class="meta"><span class="tag">Europa</span> Commissione europea (Horizon Europe, NEB Facility e Soil Deal Mission)</p>
   <dl><div><dt>Scadenza</dt><dd>15/09/2027 </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Rigenerazione urbana, de-impermeabilizzazione e resilienza climatica in un&#x27;area industriale e costiera come Taranto; il Comune può partecipare come partner.</p>
   <p class="who"><b>Chi può candidarsi:</b> Consorzi multi-attore (enti pubblici, ricerca, imprese)</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-NEB-2027-02-NEB-SOIL-01" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
-<article class="card" data-level="europeo" data-text="centres of vocational excellence unione europea - programma erasmus+ (centres of vocational excellence) area di crisi industriale e territorio jtf: possibile partner di un ecosistema di competenze per la riconversione con enti vet, imprese e università. partenariati transnazionali di attori vet: istituti, imprese, parti sociali, autorità locali e regionali, università, enti di ricerca">
+<article class="card st-none" data-id="513f0441f84c149a" data-state="" data-level="europeo" data-text="centres of vocational excellence unione europea - programma erasmus+ (centres of vocational excellence) area di crisi industriale e territorio jtf: possibile partner di un ecosistema di competenze per la riconversione con enti vet, imprese e università. partenariati transnazionali di attori vet: istituti, imprese, parti sociali, autorità locali e regionali, università, enti di ricerca">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/ERASMUS-EDU-2027-PEX-COVE-TOP1" target="_blank" rel="noopener">Centres of Vocational Excellence</a></h3>
   <p class="meta"><span class="tag">Europa</span> Unione europea - programma Erasmus+ (Centres of Vocational Excellence)</p>
   <dl><div><dt>Scadenza</dt><dd>16/09/2027 </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Area di crisi industriale e territorio JTF: possibile partner di un ecosistema di competenze per la riconversione con enti VET, imprese e università.</p>
   <p class="who"><b>Chi può candidarsi:</b> Partenariati transnazionali di attori VET: istituti, imprese, parti sociali, autorità locali e regionali, università, enti di ricerca</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/ERASMUS-EDU-2027-PEX-COVE-TOP1" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
-<article class="card" data-level="europeo" data-text="researching and applying the potential of artificial intelligence to foster climate resilience at the regional and local levels commissione europea (horizon europe, missione adattamento ai cambiamenti climatici) il comune può fare da autorità locale test per strumenti ai di resilienza climatica, in sintonia con il lavoro sull&#x27;ai (azione 1.8.3). consorzi di ricerca e innovazione con autorità regionali e locali">
+<article class="card st-none" data-id="c0392d46e3deaff1" data-state="" data-level="europeo" data-text="researching and applying the potential of artificial intelligence to foster climate resilience at the regional and local levels commissione europea (horizon europe, missione adattamento ai cambiamenti climatici) il comune può fare da autorità locale test per strumenti ai di resilienza climatica, in sintonia con il lavoro sull&#x27;ai (azione 1.8.3). consorzi di ricerca e innovazione con autorità regionali e locali">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-MISS-2027-01-CLIMA-02" target="_blank" rel="noopener">Researching and applying the potential of Artificial Intelligence to foster climate resilience at the regional and local levels</a></h3>
   <p class="meta"><span class="tag">Europa</span> Commissione europea (Horizon Europe, Missione Adattamento ai Cambiamenti Climatici)</p>
   <dl><div><dt>Scadenza</dt><dd>21/09/2027 </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Il Comune può fare da autorità locale test per strumenti AI di resilienza climatica, in sintonia con il lavoro sull&#x27;AI (Azione 1.8.3).</p>
   <p class="who"><b>Chi può candidarsi:</b> Consorzi di ricerca e innovazione con autorità regionali e locali</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-MISS-2027-01-CLIMA-02" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
-<article class="card" data-level="europeo" data-text="green, circular and resilient harbours commissione europea – horizon europe (mission restore our ocean and waters) taranto ha porto commerciale e militare, mar piccolo e mar grande e area di crisi ex ilva: contesto adatto a soluzioni per porti verdi, circolari e resilienti. consorzi con porti, autorità portuali, enti pubblici e comunità portuali">
+<article class="card st-none" data-id="3cd8f71b1ead4412" data-state="" data-level="europeo" data-text="green, circular and resilient harbours commissione europea – horizon europe (mission restore our ocean and waters) taranto ha porto commerciale e militare, mar piccolo e mar grande e area di crisi ex ilva: contesto adatto a soluzioni per porti verdi, circolari e resilienti. consorzi con porti, autorità portuali, enti pubblici e comunità portuali">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-MISS-2027-03-OCEAN-03" target="_blank" rel="noopener">Green, circular and resilient harbours</a></h3>
   <p class="meta"><span class="tag">Europa</span> Commissione Europea – Horizon Europe (Mission Restore our Ocean and Waters)</p>
   <dl><div><dt>Scadenza</dt><dd>21/09/2027 </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Taranto ha porto commerciale e militare, Mar Piccolo e Mar Grande e area di crisi ex Ilva: contesto adatto a soluzioni per porti verdi, circolari e resilienti.</p>
   <p class="who"><b>Chi può candidarsi:</b> Consorzi con porti, autorità portuali, enti pubblici e comunità portuali</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-MISS-2027-03-OCEAN-03" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
-<article class="card" data-level="europeo" data-text="increasing riparian and coastal areas resilience to climate change, including in waterfront cities and islands. commissione europea (horizon europe, missione restore our ocean and waters) città sul mare con mar piccolo e mar grande: adatta per resilienza costiera e bonifica in un consorzio. consorzi con enti pubblici che gestiscono aree costiere e città sul mare">
+<article class="card st-none" data-id="c3589b64017392fc" data-state="" data-level="europeo" data-text="increasing riparian and coastal areas resilience to climate change, including in waterfront cities and islands. commissione europea (horizon europe, missione restore our ocean and waters) città sul mare con mar piccolo e mar grande: adatta per resilienza costiera e bonifica in un consorzio. consorzi con enti pubblici che gestiscono aree costiere e città sul mare">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-MISS-2027-03-OCEAN-01" target="_blank" rel="noopener">Increasing riparian and coastal areas resilience to climate change, including in waterfront cities and islands.</a></h3>
   <p class="meta"><span class="tag">Europa</span> Commissione Europea (Horizon Europe, Missione Restore our Ocean and Waters)</p>
   <dl><div><dt>Scadenza</dt><dd>21/09/2027 </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Città sul mare con Mar Piccolo e Mar Grande: adatta per resilienza costiera e bonifica in un consorzio.</p>
   <p class="who"><b>Chi può candidarsi:</b> Consorzi con enti pubblici che gestiscono aree costiere e città sul mare</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-MISS-2027-03-OCEAN-01" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
-<article class="card" data-level="europeo" data-text="demonstrating transformative solutions to increase cross-border climate resilience commissione europea (horizon europe, missione adattamento ai cambiamenti climatici) taranto ha coste su mar piccolo e mar grande, esposte a rischi climatici costieri; il taglio transfrontaliero richiede però partner di un altro paese. autorità regionali e locali di regioni transfrontaliere interne ue, con vicini">
+<article class="card st-none" data-id="5fb69b525c8e7bd1" data-state="" data-level="europeo" data-text="demonstrating transformative solutions to increase cross-border climate resilience commissione europea (horizon europe, missione adattamento ai cambiamenti climatici) taranto ha coste su mar piccolo e mar grande, esposte a rischi climatici costieri; il taglio transfrontaliero richiede però partner di un altro paese. autorità regionali e locali di regioni transfrontaliere interne ue, con vicini">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-MISS-2027-01-CLIMA-01" target="_blank" rel="noopener">Demonstrating transformative solutions to increase cross-border climate resilience</a></h3>
   <p class="meta"><span class="tag">Europa</span> Commissione Europea (Horizon Europe, Missione Adattamento ai Cambiamenti Climatici)</p>
   <dl><div><dt>Scadenza</dt><dd>21/09/2027 </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Taranto ha coste su Mar Piccolo e Mar Grande, esposte a rischi climatici costieri; il taglio transfrontaliero richiede però partner di un altro Paese.</p>
   <p class="who"><b>Chi può candidarsi:</b> Autorità regionali e locali di regioni transfrontaliere interne UE, con vicini</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-MISS-2027-01-CLIMA-01" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
-<article class="card" data-level="europeo" data-text="large-scale demonstration of protection, restoration and management of blue forest ecosystems in european sea basins commissione europea (horizon europe, missione restore our ocean and waters) taranto ha mar piccolo e mar grande e può partecipare come ente locale nel bacino mediterraneo, in consorzio con enti di ricerca. consorzi con enti di ricerca, autorità nazionali e regionali, comunità locali e ong; il coinvolgimento delle autorità è fortemente incoraggiato">
+<article class="card st-none" data-id="05627f11e2aec119" data-state="" data-level="europeo" data-text="large-scale demonstration of protection, restoration and management of blue forest ecosystems in european sea basins commissione europea (horizon europe, missione restore our ocean and waters) taranto ha mar piccolo e mar grande e può partecipare come ente locale nel bacino mediterraneo, in consorzio con enti di ricerca. consorzi con enti di ricerca, autorità nazionali e regionali, comunità locali e ong; il coinvolgimento delle autorità è fortemente incoraggiato">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-MISS-2027-03-OCEAN-05" target="_blank" rel="noopener">Large-scale demonstration of protection, restoration and management of blue forest ecosystems in European sea basins</a></h3>
   <p class="meta"><span class="tag">Europa</span> Commissione europea (Horizon Europe, Missione Restore our Ocean and Waters)</p>
   <dl><div><dt>Scadenza</dt><dd>21/09/2027 </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Taranto ha Mar Piccolo e Mar Grande e può partecipare come ente locale nel bacino Mediterraneo, in consorzio con enti di ricerca.</p>
   <p class="who"><b>Chi può candidarsi:</b> Consorzi con enti di ricerca, autorità nazionali e regionali, comunità locali e ONG; il coinvolgimento delle autorità è fortemente incoraggiato</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-MISS-2027-03-OCEAN-05" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
-<article class="card" data-level="europeo" data-text="living labs to monitor and mitigate carcinogenic substances in and originating from soils: evaluating their effects on human cancer risks commissione europea (horizon europe, soil deal for europe e cancer mission) area ex ilva con contaminazione dei suoli: il comune può essere partner di living lab in un consorzio con università e centri di ricerca. consorzi multi-attore (enti di ricerca, università, imprese, autorità pubbliche)">
+<article class="card st-none" data-id="26dddf56beb7d200" data-state="" data-level="europeo" data-text="living labs to monitor and mitigate carcinogenic substances in and originating from soils: evaluating their effects on human cancer risks commissione europea (horizon europe, soil deal for europe e cancer mission) area ex ilva con contaminazione dei suoli: il comune può essere partner di living lab in un consorzio con università e centri di ricerca. consorzi multi-attore (enti di ricerca, università, imprese, autorità pubbliche)">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-MISS-2027-06-SOIL-CANCER" target="_blank" rel="noopener">Living labs to monitor and mitigate carcinogenic substances in and originating from soils: Evaluating their effects on human cancer risks</a></h3>
   <p class="meta"><span class="tag">Europa</span> Commissione Europea (Horizon Europe, Soil Deal for Europe e Cancer Mission)</p>
   <dl><div><dt>Scadenza</dt><dd>21/09/2027 </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Area ex Ilva con contaminazione dei suoli: il Comune può essere partner di living lab in un consorzio con università e centri di ricerca.</p>
   <p class="who"><b>Chi può candidarsi:</b> Consorzi multi-attore (enti di ricerca, università, imprese, autorità pubbliche)</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-MISS-2027-06-SOIL-CANCER" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
-<article class="card" data-level="europeo" data-text="deploying innovative wastewater management, treatment and valorisation solutions in european cities and regions in the context of climate change commissione europea - horizon europe (missione città climaticamente neutre e smart / adattamento al cambiamento climatico) città di mare con mar piccolo e mar grande da tutelare; la gestione delle acque reflue e la transizione circolare sono pertinenti. idonea come partner di consorzio. consorzi di soggetti giuridici (innovation action horizon europe), tra cui città e autorità pubbliche">
+<article class="card st-none" data-id="901e8af5dd54743a" data-state="" data-level="europeo" data-text="deploying innovative wastewater management, treatment and valorisation solutions in european cities and regions in the context of climate change commissione europea - horizon europe (missione città climaticamente neutre e smart / adattamento al cambiamento climatico) città di mare con mar piccolo e mar grande da tutelare; la gestione delle acque reflue e la transizione circolare sono pertinenti. idonea come partner di consorzio. consorzi di soggetti giuridici (innovation action horizon europe), tra cui città e autorità pubbliche">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-MISS-2027-07-CLIMA-CIT-CCRI-02" target="_blank" rel="noopener">Deploying innovative wastewater management, treatment and valorisation solutions in European cities and regions in the context of climate change</a></h3>
   <p class="meta"><span class="tag">Europa</span> Commissione Europea - Horizon Europe (Missione Città climaticamente neutre e smart / Adattamento al cambiamento climatico)</p>
   <dl><div><dt>Scadenza</dt><dd>22/09/2027 </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Città di mare con Mar Piccolo e Mar Grande da tutelare; la gestione delle acque reflue e la transizione circolare sono pertinenti. Idonea come partner di consorzio.</p>
   <p class="who"><b>Chi può candidarsi:</b> Consorzi di soggetti giuridici (Innovation Action Horizon Europe), tra cui città e autorità pubbliche</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-MISS-2027-07-CLIMA-CIT-CCRI-02" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
-<article class="card" data-level="europeo" data-text="urban nature: supporting restoration of urban ecosystems, along urban transport networks and in the built environment   commissione europea (horizon europe, missioni climate-neutral and smart cities e adattamento) comune capoluogo con forte esigenza di verde urbano e adattamento climatico, può essere sito pilota in consorzio. consorzi con città pilota (lead cities) e città follower">
+<article class="card st-none" data-id="41821a000fdb0b08" data-state="" data-level="europeo" data-text="urban nature: supporting restoration of urban ecosystems, along urban transport networks and in the built environment   commissione europea (horizon europe, missioni climate-neutral and smart cities e adattamento) comune capoluogo con forte esigenza di verde urbano e adattamento climatico, può essere sito pilota in consorzio. consorzi con città pilota (lead cities) e città follower">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-MISS-2027-07-CLIMA-CIT-NEB-01" target="_blank" rel="noopener">Urban nature: supporting restoration of urban ecosystems, along urban transport networks and in the built environment  </a></h3>
   <p class="meta"><span class="tag">Europa</span> Commissione Europea (Horizon Europe, Missioni Climate-Neutral and Smart Cities e Adattamento)</p>
   <dl><div><dt>Scadenza</dt><dd>22/09/2027 </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Comune capoluogo con forte esigenza di verde urbano e adattamento climatico, può essere sito pilota in consorzio.</p>
   <p class="who"><b>Chi può candidarsi:</b> Consorzi con città pilota (lead cities) e città follower</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-MISS-2027-07-CLIMA-CIT-NEB-01" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
-<article class="card" data-level="europeo" data-text="developing effective air quality planning strategies through innovative multi-scale modelling commissione europea - horizon europe cluster 6 (horizon-cl6-2027-01-zeropollution-02) area industriale con forti criticità di qualità dell&#x27;aria (ex ilva): il comune può essere partner pilota/utente in un consorzio di ricerca. consorzi di soggetti giuridici (ria); autorità pubbliche tra i destinatari dei risultati">
+<article class="card st-none" data-id="1338c641063443ff" data-state="" data-level="europeo" data-text="developing effective air quality planning strategies through innovative multi-scale modelling commissione europea - horizon europe cluster 6 (horizon-cl6-2027-01-zeropollution-02) area industriale con forti criticità di qualità dell&#x27;aria (ex ilva): il comune può essere partner pilota/utente in un consorzio di ricerca. consorzi di soggetti giuridici (ria); autorità pubbliche tra i destinatari dei risultati">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL6-2027-01-ZEROPOLLUTION-02" target="_blank" rel="noopener">Developing effective air quality planning strategies through innovative multi-scale modelling</a></h3>
   <p class="meta"><span class="tag">Europa</span> Commissione europea - Horizon Europe Cluster 6 (HORIZON-CL6-2027-01-ZEROPOLLUTION-02)</p>
   <dl><div><dt>Scadenza</dt><dd>22/09/2027 </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Area industriale con forti criticità di qualità dell&#x27;aria (ex Ilva): il Comune può essere partner pilota/utente in un consorzio di ricerca.</p>
   <p class="who"><b>Chi può candidarsi:</b> Consorzi di soggetti giuridici (RIA); autorità pubbliche tra i destinatari dei risultati</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL6-2027-01-ZEROPOLLUTION-02" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
-<article class="card" data-level="europeo" data-text="standalone projects commissione europea / bei (jtm public sector loan facility) taranto è area di crisi ex ilva e territorio del just transition fund; ambiti come rigenerazione urbana, energia, bonifica e mobilità sono pertinenti. enti pubblici nei territori dei piani territoriali per una transizione giusta, con progetti idonei a prestito bei">
+<article class="card st-none" data-id="6cacf864cea31759" data-state="" data-level="europeo" data-text="standalone projects commissione europea / bei (jtm public sector loan facility) taranto è area di crisi ex ilva e territorio del just transition fund; ambiti come rigenerazione urbana, energia, bonifica e mobilità sono pertinenti. enti pubblici nei territori dei piani territoriali per una transizione giusta, con progetti idonei a prestito bei">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/JTM-2026-PSLF-STANDALONE-PROJECTS" target="_blank" rel="noopener">Standalone projects</a></h3>
   <p class="meta"><span class="tag">Europa</span> Commissione europea / BEI (JTM Public Sector Loan Facility)</p>
   <dl><div><dt>Scadenza</dt><dd>22/09/2027 </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Taranto è area di crisi ex Ilva e territorio del Just Transition Fund; ambiti come rigenerazione urbana, energia, bonifica e mobilità sono pertinenti.</p>
   <p class="who"><b>Chi può candidarsi:</b> Enti pubblici nei territori dei Piani territoriali per una transizione giusta, con progetti idonei a prestito BEI</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/JTM-2026-PSLF-STANDALONE-PROJECTS" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
-<article class="card" data-level="europeo" data-text="framework loans commissione europea / bei (jtm public sector loan facility) taranto è territorio del just transition fund e area di crisi ex ilva; utile se il comune ha o attiva un prestito quadro bei. enti pubblici con progetti legati a un prestito quadro bei nei territori di transizione giusta">
+<article class="card st-none" data-id="ab093bf12595bd16" data-state="" data-level="europeo" data-text="framework loans commissione europea / bei (jtm public sector loan facility) taranto è territorio del just transition fund e area di crisi ex ilva; utile se il comune ha o attiva un prestito quadro bei. enti pubblici con progetti legati a un prestito quadro bei nei territori di transizione giusta">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/JTM-2026-PSLF-FRAMEWORK-LOANS" target="_blank" rel="noopener">Framework Loans</a></h3>
   <p class="meta"><span class="tag">Europa</span> Commissione europea / BEI (JTM Public Sector Loan Facility)</p>
   <dl><div><dt>Scadenza</dt><dd>22/09/2027 </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Taranto è territorio del Just Transition Fund e area di crisi ex Ilva; utile se il Comune ha o attiva un prestito quadro BEI.</p>
   <p class="who"><b>Chi può candidarsi:</b> Enti pubblici con progetti legati a un prestito quadro BEI nei territori di transizione giusta</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/JTM-2026-PSLF-FRAMEWORK-LOANS" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
-<article class="card" data-level="europeo" data-text="improving biomass flows for a sustainable and circular bioeconomy commissione europea - horizon europe (cluster 6) come ente locale può partecipare a un consorzio sulla gestione del bio-rifiuto e sulla transizione ecologica, in un&#x27;area di crisi industriale. consorzi di attori pubblici e privati; i comuni sono citati come beneficiari dei risultati per la raccolta del bio-rifiuto">
+<article class="card st-none" data-id="6224d89f7f04f506" data-state="" data-level="europeo" data-text="improving biomass flows for a sustainable and circular bioeconomy commissione europea - horizon europe (cluster 6) come ente locale può partecipare a un consorzio sulla gestione del bio-rifiuto e sulla transizione ecologica, in un&#x27;area di crisi industriale. consorzi di attori pubblici e privati; i comuni sono citati come beneficiari dei risultati per la raccolta del bio-rifiuto">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL6-2027-01-CIRCBIO-07" target="_blank" rel="noopener">Improving biomass flows for a sustainable and circular bioeconomy</a></h3>
   <p class="meta"><span class="tag">Europa</span> Commissione Europea - Horizon Europe (Cluster 6)</p>
   <dl><div><dt>Scadenza</dt><dd>22/09/2027 </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Come ente locale può partecipare a un consorzio sulla gestione del bio-rifiuto e sulla transizione ecologica, in un&#x27;area di crisi industriale.</p>
   <p class="who"><b>Chi può candidarsi:</b> Consorzi di attori pubblici e privati; i comuni sono citati come beneficiari dei risultati per la raccolta del bio-rifiuto</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL6-2027-01-CIRCBIO-07" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
-<article class="card" data-level="europeo" data-text="impact of access to nature-positive environments in promoting social cohesion and reducing inequalities in urban and peri-urban settings commissione europea - horizon europe (cluster 2) taranto ha mar piccolo e mar grande e aree urbane da riqualificare: può essere partner di un consorzio con università su spazi blu/verdi. consorzi di ricerca e innovazione (enti pubblici, università, organizzazioni)">
+<article class="card st-none" data-id="6b0c19ec05737deb" data-state="" data-level="europeo" data-text="impact of access to nature-positive environments in promoting social cohesion and reducing inequalities in urban and peri-urban settings commissione europea - horizon europe (cluster 2) taranto ha mar piccolo e mar grande e aree urbane da riqualificare: può essere partner di un consorzio con università su spazi blu/verdi. consorzi di ricerca e innovazione (enti pubblici, università, organizzazioni)">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL2-2027-01-TRANSFO-01" target="_blank" rel="noopener">Impact of access to nature-positive environments in promoting social cohesion and reducing inequalities in urban and peri-urban settings</a></h3>
   <p class="meta"><span class="tag">Europa</span> Commissione Europea - Horizon Europe (Cluster 2)</p>
   <dl><div><dt>Scadenza</dt><dd>23/09/2027 </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Taranto ha Mar Piccolo e Mar Grande e aree urbane da riqualificare: può essere partner di un consorzio con università su spazi blu/verdi.</p>
   <p class="who"><b>Chi può candidarsi:</b> Consorzi di ricerca e innovazione (enti pubblici, università, organizzazioni)</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL2-2027-01-TRANSFO-01" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
-<article class="card" data-level="europeo" data-text="advisory support and network for countering and preventing radicalisation, extremism, hate speech and polarisation commissione europea - horizon europe (cluster 2) un comune può partecipare come partner in un consorzio su polarizzazione e coesione sociale, ma il tema è lontano dalle priorità innovative. consorzi di ricerca; ammessi anche autorità pubbliche e locali, ong">
+<article class="card st-none" data-id="b29ee93721d76b72" data-state="" data-level="europeo" data-text="advisory support and network for countering and preventing radicalisation, extremism, hate speech and polarisation commissione europea - horizon europe (cluster 2) un comune può partecipare come partner in un consorzio su polarizzazione e coesione sociale, ma il tema è lontano dalle priorità innovative. consorzi di ricerca; ammessi anche autorità pubbliche e locali, ong">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL2-2027-01-DEMOCRACY-01" target="_blank" rel="noopener">Advisory support and network for countering and preventing radicalisation, extremism, hate speech and polarisation</a></h3>
   <p class="meta"><span class="tag">Europa</span> Commissione europea - Horizon Europe (Cluster 2)</p>
   <dl><div><dt>Scadenza</dt><dd>23/09/2027 </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Un comune può partecipare come partner in un consorzio su polarizzazione e coesione sociale, ma il tema è lontano dalle priorità innovative.</p>
   <p class="who"><b>Chi può candidarsi:</b> Consorzi di ricerca; ammessi anche autorità pubbliche e locali, ONG</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL2-2027-01-DEMOCRACY-01" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
-<article class="card" data-level="europeo" data-text="inclusive and climate resilient multimodal passenger hubs enhancing modal shift towards sustainable transport and shared mobility commissione europea – horizon europe (mission climate-neutral and smart cities) taranto, città della mission ue, può ospitare un dimostratore su hub multimodale (stazione, porto) e mobilità condivisa. consorzi di soggetti pubblici e privati; autorità locali e operatori del trasporto">
+<article class="card st-none" data-id="6e57f93d9ed9317a" data-state="" data-level="europeo" data-text="inclusive and climate resilient multimodal passenger hubs enhancing modal shift towards sustainable transport and shared mobility commissione europea – horizon europe (mission climate-neutral and smart cities) taranto, città della mission ue, può ospitare un dimostratore su hub multimodale (stazione, porto) e mobilità condivisa. consorzi di soggetti pubblici e privati; autorità locali e operatori del trasporto">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-MISS-2027-04-CIT-03" target="_blank" rel="noopener">Inclusive and climate resilient multimodal passenger hubs enhancing modal shift towards sustainable transport and shared mobility</a></h3>
   <p class="meta"><span class="tag">Europa</span> Commissione Europea – Horizon Europe (Mission Climate-Neutral and Smart Cities)</p>
   <dl><div><dt>Scadenza</dt><dd>07/10/2027 </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Taranto, città della Mission UE, può ospitare un dimostratore su hub multimodale (stazione, porto) e mobilità condivisa.</p>
   <p class="who"><b>Chi può candidarsi:</b> Consorzi di soggetti pubblici e privati; autorità locali e operatori del trasporto</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-MISS-2027-04-CIT-03" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
-<article class="card" data-level="europeo" data-text="boosting the transformation towards climate-neutral cities, the net-zero economy and open strategic autonomy through pre-commercial procurement (pcp) commissione europea – horizon europe (mission climate-neutral and smart cities) come committente pubblico, taranto può acquistare soluzioni innovative per ridurre le emissioni in un&#x27;area di crisi industriale. committenti pubblici (public procurers) di città in consorzio pcp">
+<article class="card st-none" data-id="dbf31804e0d96753" data-state="" data-level="europeo" data-text="boosting the transformation towards climate-neutral cities, the net-zero economy and open strategic autonomy through pre-commercial procurement (pcp) commissione europea – horizon europe (mission climate-neutral and smart cities) come committente pubblico, taranto può acquistare soluzioni innovative per ridurre le emissioni in un&#x27;area di crisi industriale. committenti pubblici (public procurers) di città in consorzio pcp">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-MISS-2027-04-CIT-05" target="_blank" rel="noopener">Boosting the transformation towards climate-neutral cities, the net-zero economy and open strategic autonomy through Pre-Commercial Procurement (PCP)</a></h3>
   <p class="meta"><span class="tag">Europa</span> Commissione Europea – Horizon Europe (Mission Climate-Neutral and Smart Cities)</p>
   <dl><div><dt>Scadenza</dt><dd>07/10/2027 </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Come committente pubblico, Taranto può acquistare soluzioni innovative per ridurre le emissioni in un&#x27;area di crisi industriale.</p>
   <p class="who"><b>Chi può candidarsi:</b> Committenti pubblici (public procurers) di città in consorzio PCP</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-MISS-2027-04-CIT-05" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
-<article class="card" data-level="europeo" data-text="innovative microgrids for improved energy system integration and efficiency in urban contexts commissione europea - horizon europe (missione città climaticamente neutre e smart) microgrid urbane e comunità energetiche si legano alla transizione energetica giusta di taranto; il comune può fare da città pilota o partner. consorzi di soggetti giuridici (innovation action horizon europe), incluse città e autorità pubbliche">
+<article class="card st-none" data-id="106f508a5d4e38db" data-state="" data-level="europeo" data-text="innovative microgrids for improved energy system integration and efficiency in urban contexts commissione europea - horizon europe (missione città climaticamente neutre e smart) microgrid urbane e comunità energetiche si legano alla transizione energetica giusta di taranto; il comune può fare da città pilota o partner. consorzi di soggetti giuridici (innovation action horizon europe), incluse città e autorità pubbliche">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-MISS-2027-04-CIT-01" target="_blank" rel="noopener">Innovative microgrids for improved energy system integration and efficiency in urban contexts</a></h3>
   <p class="meta"><span class="tag">Europa</span> Commissione Europea - Horizon Europe (Missione Città climaticamente neutre e smart)</p>
   <dl><div><dt>Scadenza</dt><dd>07/10/2027 </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Microgrid urbane e comunità energetiche si legano alla transizione energetica giusta di Taranto; il Comune può fare da città pilota o partner.</p>
   <p class="who"><b>Chi può candidarsi:</b> Consorzi di soggetti giuridici (Innovation Action Horizon Europe), incluse città e autorità pubbliche</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-MISS-2027-04-CIT-01" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
-<article class="card" data-level="europeo" data-text="hydrogen cities commissione europea (horizon europe, missione climate-neutral and smart cities) porto e industria difficile da decarbonizzare (ex ilva): taranto è una candidata per il twinning come città mentee sull&#x27;idrogeno rinnovabile. progetto di coordinamento che gemella hydrogen valleys con città interessate alla decarbonizzazione">
+<article class="card st-none" data-id="84f389ee4d9c2a67" data-state="" data-level="europeo" data-text="hydrogen cities commissione europea (horizon europe, missione climate-neutral and smart cities) porto e industria difficile da decarbonizzare (ex ilva): taranto è una candidata per il twinning come città mentee sull&#x27;idrogeno rinnovabile. progetto di coordinamento che gemella hydrogen valleys con città interessate alla decarbonizzazione">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-MISS-2027-04-CIT-02" target="_blank" rel="noopener">Hydrogen cities</a></h3>
   <p class="meta"><span class="tag">Europa</span> Commissione Europea (Horizon Europe, Missione Climate-Neutral and Smart Cities)</p>
   <dl><div><dt>Scadenza</dt><dd>07/10/2027 </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Porto e industria difficile da decarbonizzare (ex Ilva): Taranto è una candidata per il twinning come città mentee sull&#x27;idrogeno rinnovabile.</p>
   <p class="who"><b>Chi può candidarsi:</b> Progetto di coordinamento che gemella Hydrogen Valleys con città interessate alla decarbonizzazione</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-MISS-2027-04-CIT-02" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
-<article class="card" data-level="europeo" data-text="enhancing mobility for all: affordable, reliable, and accessible multimodal transport for inclusive rural and urban connectivity – societal readiness pilot commissione europea – horizon europe (cluster 5, mobilità) taranto ha quartieri urbani vulnerabili e un&#x27;area periurbana e rurale, adatti a pilotare trasporto multimodale inclusivo. consorzi di ricerca e innovazione con autorità locali e operatori del trasporto">
+<article class="card st-none" data-id="975406473c44635b" data-state="" data-level="europeo" data-text="enhancing mobility for all: affordable, reliable, and accessible multimodal transport for inclusive rural and urban connectivity – societal readiness pilot commissione europea – horizon europe (cluster 5, mobilità) taranto ha quartieri urbani vulnerabili e un&#x27;area periurbana e rurale, adatti a pilotare trasporto multimodale inclusivo. consorzi di ricerca e innovazione con autorità locali e operatori del trasporto">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL5-2027-06-D6-08" target="_blank" rel="noopener">Enhancing Mobility for All: affordable, reliable, and accessible multimodal transport for inclusive rural and urban connectivity – Societal Readiness pilot</a></h3>
   <p class="meta"><span class="tag">Europa</span> Commissione Europea – Horizon Europe (Cluster 5, Mobilità)</p>
   <dl><div><dt>Scadenza</dt><dd>07/10/2027 </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Taranto ha quartieri urbani vulnerabili e un&#x27;area periurbana e rurale, adatti a pilotare trasporto multimodale inclusivo.</p>
   <p class="who"><b>Chi può candidarsi:</b> Consorzi di ricerca e innovazione con autorità locali e operatori del trasporto</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL5-2027-06-D6-08" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
-<article class="card" data-level="europeo" data-text="advancing circular logistics solutions in cities commissione europea (horizon europe, missione città climaticamente neutre e smart) il comune può partecipare come partner urbano per sperimentare logistica circolare, anche in relazione al porto; il ruolo è secondario perché il progetto è guidato dagli operatori logistici. consorzi con autorità locali, operatori logistici, commercianti">
+<article class="card st-none" data-id="effc88046b7fba2e" data-state="" data-level="europeo" data-text="advancing circular logistics solutions in cities commissione europea (horizon europe, missione città climaticamente neutre e smart) il comune può partecipare come partner urbano per sperimentare logistica circolare, anche in relazione al porto; il ruolo è secondario perché il progetto è guidato dagli operatori logistici. consorzi con autorità locali, operatori logistici, commercianti">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-MISS-2027-04-CIT-CCRI-04" target="_blank" rel="noopener">Advancing circular logistics solutions in cities</a></h3>
   <p class="meta"><span class="tag">Europa</span> Commissione europea (Horizon Europe, Missione Città Climaticamente Neutre e Smart)</p>
   <dl><div><dt>Scadenza</dt><dd>07/10/2027 </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Il Comune può partecipare come partner urbano per sperimentare logistica circolare, anche in relazione al porto; il ruolo è secondario perché il progetto è guidato dagli operatori logistici.</p>
   <p class="who"><b>Chi può candidarsi:</b> Consorzi con autorità locali, operatori logistici, commercianti</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-MISS-2027-04-CIT-CCRI-04" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
-<article class="card" data-level="europeo" data-text="demand-led innovation in security commissione europea - horizon europe (civil security for society) taranto, città portuale, potrebbe aderire come ente pubblico acquirente in un pcp di sicurezza civile, ma serve un consorzio di practitioner. acquirenti pubblici (public procurers) di sicurezza civile in consorzio">
+<article class="card st-none" data-id="28bf808aa38d1021" data-state="" data-level="europeo" data-text="demand-led innovation in security commissione europea - horizon europe (civil security for society) taranto, città portuale, potrebbe aderire come ente pubblico acquirente in un pcp di sicurezza civile, ma serve un consorzio di practitioner. acquirenti pubblici (public procurers) di sicurezza civile in consorzio">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL3-2027-01-SSRI-03" target="_blank" rel="noopener">Demand-led innovation in security</a></h3>
   <p class="meta"><span class="tag">Europa</span> Commissione Europea - Horizon Europe (Civil Security for Society)</p>
   <dl><div><dt>Scadenza</dt><dd>04/11/2027 </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Taranto, città portuale, potrebbe aderire come ente pubblico acquirente in un PCP di sicurezza civile, ma serve un consorzio di practitioner.</p>
   <p class="who"><b>Chi può candidarsi:</b> Acquirenti pubblici (public procurers) di sicurezza civile in consorzio</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL3-2027-01-SSRI-03" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
-<article class="card" data-level="europeo" data-text="open grounds for future pre-commercial procurement of innovative security technologies commissione europea – horizon europe (civil security for society 2027) come ente pubblico con porto commerciale e militare, potrebbe partecipare come public procurer in un consorzio su sicurezza. end-users e public procurers di più paesi (csa)">
+<article class="card st-none" data-id="f9ccba4c6b7b092b" data-state="" data-level="europeo" data-text="open grounds for future pre-commercial procurement of innovative security technologies commissione europea – horizon europe (civil security for society 2027) come ente pubblico con porto commerciale e militare, potrebbe partecipare come public procurer in un consorzio su sicurezza. end-users e public procurers di più paesi (csa)">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL3-2027-01-SSRI-02" target="_blank" rel="noopener">Open grounds for future pre-commercial procurement of innovative security technologies</a></h3>
   <p class="meta"><span class="tag">Europa</span> Commissione Europea – Horizon Europe (Civil Security for Society 2027)</p>
   <dl><div><dt>Scadenza</dt><dd>04/11/2027 </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Come ente pubblico con porto commerciale e militare, potrebbe partecipare come public procurer in un consorzio su sicurezza.</p>
   <p class="who"><b>Chi può candidarsi:</b> End-users e public procurers di più paesi (CSA)</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL3-2027-01-SSRI-02" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
-<article class="card" data-level="europeo" data-text="the transformative potential of co-governance in the green transition of neighbourhoods commissione europea - horizon europe / nuovo bauhaus europeo taranto, area di transizione giusta con città vecchia da rigenerare, può offrire un quartiere pilota in un consorzio europeo. consorzi con amministrazioni locali, attori di quartiere, enti culturali, ricerca">
+<article class="card st-none" data-id="0a45854b9a66db3e" data-state="" data-level="europeo" data-text="the transformative potential of co-governance in the green transition of neighbourhoods commissione europea - horizon europe / nuovo bauhaus europeo taranto, area di transizione giusta con città vecchia da rigenerare, può offrire un quartiere pilota in un consorzio europeo. consorzi con amministrazioni locali, attori di quartiere, enti culturali, ricerca">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-NEB-2027-01-PARTICIPATION-01" target="_blank" rel="noopener">The transformative potential of co-governance in the green transition of neighbourhoods</a></h3>
   <p class="meta"><span class="tag">Europa</span> Commissione Europea - Horizon Europe / Nuovo Bauhaus Europeo</p>
   <dl><div><dt>Scadenza</dt><dd>01/12/2027 </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Taranto, area di transizione giusta con Città vecchia da rigenerare, può offrire un quartiere pilota in un consorzio europeo.</p>
   <p class="who"><b>Chi può candidarsi:</b> Consorzi con amministrazioni locali, attori di quartiere, enti culturali, ricerca</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-NEB-2027-01-PARTICIPATION-01" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
-<article class="card" data-level="europeo" data-text="anticipating the long-term future of neighbourhoods in line with the new european bauhaus commissione europea – horizon europe (new european bauhaus) quartieri esistenti come città vecchia e quartieri vicini all&#x27;area industriale potrebbero essere casi di studio con partner di ricerca. consorzi di ricerca con stakeholder locali (enti locali, ricerca)">
+<article class="card st-none" data-id="3dd3854e1482675c" data-state="" data-level="europeo" data-text="anticipating the long-term future of neighbourhoods in line with the new european bauhaus commissione europea – horizon europe (new european bauhaus) quartieri esistenti come città vecchia e quartieri vicini all&#x27;area industriale potrebbero essere casi di studio con partner di ricerca. consorzi di ricerca con stakeholder locali (enti locali, ricerca)">
   <h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-NEB-2027-01-BUSINESS-03" target="_blank" rel="noopener">Anticipating the long-term future of neighbourhoods in line with the New European Bauhaus</a></h3>
   <p class="meta"><span class="tag">Europa</span> Commissione Europea – Horizon Europe (New European Bauhaus)</p>
   <dl><div><dt>Scadenza</dt><dd>01/12/2027 </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Quartieri esistenti come Città vecchia e quartieri vicini all&#x27;area industriale potrebbero essere casi di studio con partner di ricerca.</p>
   <p class="who"><b>Chi può candidarsi:</b> Consorzi di ricerca con stakeholder locali (enti locali, ricerca)</p>
   <p class="src"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-NEB-2027-01-BUSINESS-03" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
 </section>
 <section id="premi">
   <h2>Premi e riconoscimenti <span class="count">1</span></h2>
   <p class="intro">Premi, titoli e riconoscimenti a cui la città può candidarsi, ordinati per scadenza.</p>
-  <article class="card" data-level="nazionale" data-text="premio innovazione smau - smau smau può candidare un proprio progetto di innovazione nella pa o digitalizzazione dei processi, ottenendo visibilità e un caso di successo pubblicato. imprese e pubbliche amministrazioni che utilizzano la soluzione innovativa">
+  <article class="card st-none" data-id="b544292bd4fe980a" data-state="" data-level="nazionale" data-text="premio innovazione smau - smau smau può candidare un proprio progetto di innovazione nella pa o digitalizzazione dei processi, ottenendo visibilità e un caso di successo pubblicato. imprese e pubbliche amministrazioni che utilizzano la soluzione innovativa">
   <h3><a href="https://www.smau.it/partecipa/premio-innovazione" target="_blank" rel="noopener">Premio innovazione Smau - SMAU</a></h3>
   <p class="meta"><span class="tag">Italia</span> SMAU</p>
   <dl><div><dt>Scadenza</dt><dd>nessuna scadenza indicata </dd></div><div><dt>Dotazione</dt><dd>non indicata</dd></div></dl>
   <p class="why"><b>Perché è adatto:</b> Può candidare un proprio progetto di innovazione nella PA o digitalizzazione dei processi, ottenendo visibilità e un caso di successo pubblicato.</p>
   <p class="who"><b>Chi può candidarsi:</b> Imprese e Pubbliche Amministrazioni che utilizzano la soluzione innovativa</p>
   <p class="src"><a href="https://www.smau.it/partecipa/premio-innovazione" target="_blank" rel="noopener">Vai alla pagina ufficiale →</a></p>
+  <div class="choice"><span class="choice-label">Per il Comune:</span>
+    <button type="button" class="ch ch-yes" data-v="interesse" aria-pressed="false" disabled>Di interesse</button>
+    <button type="button" class="ch ch-no" data-v="non-interesse" aria-pressed="false" disabled>Non di interesse</button>
+    <span class="choice-msg" role="status"></span></div>
 </article>
 </section>
 </main>
 <footer>
+  <p>Il nome, facoltativo, serve solo a chi cura l'elenco per sapere chi ha fatto una scelta: non viene pubblicato.</p>
   <p>Selezione e sintesi sono automatiche: requisiti, importi e scadenze vanno sempre verificati sul bando originale, raggiungibile dal link di ogni scheda. Questa pagina non è un documento ufficiale del Comune di Taranto.</p>
 </footer>
 <script>
@@ -393,6 +568,66 @@ footer { color:var(--muted); font-size:.85rem; padding-top:24px; padding-bottom:
     });
   }
   q.addEventListener('input', apply); lv.addEventListener('change', apply);
+
+  var API = "https://vps-contabo.tail9d8efc.ts.net/bandi-taranto";
+  var nome = document.getElementById('nome');
+  try { nome.value = localStorage.getItem('radar-nome') || ''; } catch (e) {}
+  nome.addEventListener('change', function () { try { localStorage.setItem('radar-nome', nome.value.trim()); } catch (e) {} });
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card[data-id]'));
+  function paint(s) {
+    var hidden = {};
+    (s.hidden || []).forEach(function (id) { hidden[id] = true; });
+    cards.forEach(function (c) {
+      var st = (s.choices || {})[c.dataset.id] || '';
+      c.dataset.state = st;
+      c.className = 'card st-' + (st || 'none');
+      c.querySelectorAll('.ch').forEach(function (b) {
+        b.setAttribute('aria-pressed', b.dataset.v === st ? 'true' : 'false');
+        b.disabled = c.dataset.locked === '1';
+      });
+      if (hidden[c.dataset.id] && !st) c.dataset.gone = '1'; else delete c.dataset.gone;
+    });
+    ['bandi', 'premi'].forEach(function (sid) {
+      var sec = document.getElementById(sid);
+      var n = sec.querySelectorAll('.card:not([data-gone])').length;
+      sec.querySelector('.count').textContent = n;
+      document.querySelector('nav a[href="#' + sid + '"]').textContent = (sid === 'bandi' ? 'Bandi' : 'Premi e riconoscimenti') + ' (' + n + ')';
+    });
+    apply();
+  }
+  var baseApply = apply;
+  apply = function () {
+    baseApply();
+    cards.forEach(function (c) { if (c.dataset.gone) c.style.display = 'none'; });
+  };
+  q.removeEventListener('input', baseApply); lv.removeEventListener('change', baseApply);
+  q.addEventListener('input', apply); lv.addEventListener('change', apply);
+  fetch(API + '/api/stato', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); }).then(function (s) {
+    document.getElementById('who').hidden = false;
+    paint(s);
+  }).catch(function () { /* sportello unreachable: the page stays read-only */ });
+  cards.forEach(function (c) {
+    c.querySelectorAll('.ch').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('aria-pressed') === 'true' ? 'nessuna' : b.dataset.v;
+        if (v === 'non-interesse' && !window.confirm('Non di interesse: da ora non verranno più proposti i bandi simili (stesso programma e stesso tema). Confermate?')) return;
+        var msg = c.querySelector('.choice-msg');
+        msg.textContent = 'salvataggio…';
+        c.querySelectorAll('.ch').forEach(function (x) { x.disabled = true; });
+        fetch(API + '/api/scelta', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: c.dataset.id, scelta: v, nome: nome.value.trim() }) })
+          .then(function (r) { return r.json().then(function (j) { return r.ok ? j : Promise.reject(j.error || r.status); }); })
+          .then(function (s) {
+            paint(s);
+            msg.textContent = v === 'nessuna' ? 'scelta tolta' : (v === 'interesse' ? 'segnato di interesse' : 'segnato non di interesse' + (s.typology_hidden ? ': nascosti ' + s.typology_hidden + ' simili' : ''));
+          })
+          .catch(function (e) {
+            msg.textContent = 'non salvato: ' + e;
+            c.querySelectorAll('.ch').forEach(function (x) { x.disabled = c.dataset.locked === '1'; });
+          });
+      });
+    });
+  });
 })();
 </script>
 </body>
